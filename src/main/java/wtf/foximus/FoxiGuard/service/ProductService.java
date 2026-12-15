@@ -1,9 +1,9 @@
-package wtf.foximus.FoxiGuard.service;
+package wtf.foximus.foxiguard.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import wtf.foximus.FoxiGuard.model.Product;
-import wtf.foximus.FoxiGuard.repository.ProductRepository;
+import wtf.foximus.foxiguard.model.Product;
+import wtf.foximus.foxiguard.repository.ProductRepository;
 
 import java.util.UUID;
 

@@ -1,4 +1,4 @@
-package wtf.foximus.FoxiGuard.exception;
+package wtf.foximus.foxiguard.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

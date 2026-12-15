@@ -1,4 +1,4 @@
-package wtf.foximus.FoxiGuard.dto;
+package wtf.foximus.foxiguard.dto;
 
 import lombok.Getter;
 import lombok.Setter;

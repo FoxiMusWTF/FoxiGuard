@@ -1,4 +1,4 @@
-package wtf.foximus.FoxiGuard.controller.api.v1.admin.products;
+package wtf.foximus.foxiguard.controller.api.v1.admin.products;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -7,10 +7,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import wtf.foximus.FoxiGuard.dto.CreateProductRequest;
-import wtf.foximus.FoxiGuard.dto.ProductResponse;
-import wtf.foximus.FoxiGuard.model.Product;
-import wtf.foximus.FoxiGuard.service.ProductService;
+import wtf.foximus.foxiguard.dto.CreateProductRequest;
+import wtf.foximus.foxiguard.dto.ProductResponse;
+import wtf.foximus.foxiguard.model.Product;
+import wtf.foximus.foxiguard.service.ProductService;
 
 @RestController
 @RequestMapping("/api/v1/admin/products")

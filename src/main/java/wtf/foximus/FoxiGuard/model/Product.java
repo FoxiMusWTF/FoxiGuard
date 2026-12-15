@@ -1,4 +1,4 @@
-package wtf.foximus.FoxiGuard.model;
+package wtf.foximus.foxiguard.model;
 
 import jakarta.persistence.*;
 import lombok.Getter;

@@ -1,8 +1,8 @@
-package wtf.foximus.FoxiGuard.repository;
+package wtf.foximus.foxiguard.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-import wtf.foximus.FoxiGuard.model.User;
+import wtf.foximus.foxiguard.model.User;
 
 import java.util.Optional;
 
