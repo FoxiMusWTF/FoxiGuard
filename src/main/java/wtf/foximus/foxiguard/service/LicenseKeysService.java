@@ -14,7 +14,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class LicenseKeyService {
+public class LicenseKeysService {
 
     private final LicenseKeyRepository licenseKeyRepository;
     private final ProductRepository productRepository;
@@ -31,7 +31,7 @@ public class LicenseKeyService {
             return String.format("%s-%s",product, suffix);
         }
 
-    public List<String> generateProductKey(GenerateKeysRequest request){
+    public List<String> generateProductKeys(GenerateKeysRequest request){
         if(request.getCount() <= 0 || request.getCount() > 100){
             throw new IllegalArgumentException("Количество ключей должно быть от 1 до 100");
         } else if (request.getDurationDays() < 1 || request.getDurationDays() > 365){
