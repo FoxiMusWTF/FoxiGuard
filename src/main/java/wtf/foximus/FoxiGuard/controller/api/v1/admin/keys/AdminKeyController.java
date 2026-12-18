@@ -1,4 +1,4 @@
-package wtf.foximus.foxiguard.controller.api.v1.admin.products;
+package wtf.foximus.foxiguard.controller.api.v1.admin.keys;
 
 import org.springframework.web.bind.annotation.RequestBody;
 import lombok.RequiredArgsConstructor;
