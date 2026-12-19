@@ -3,14 +3,13 @@ package wtf.foximus.foxiguard.controller.api.v1.admin.products;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import wtf.foximus.foxiguard.dto.CreateProductRequest;
 import wtf.foximus.foxiguard.dto.ProductResponse;
 import wtf.foximus.foxiguard.model.Product;
 import wtf.foximus.foxiguard.service.ProductService;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/admin/products")
@@ -31,4 +30,19 @@ public class AdminProductController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
+
+    @GetMapping
+    public ResponseEntity<List<ProductResponse>> getAllProducts(){
+        List<ProductResponse> products = productService.getAllProducts().stream()
+                .map(product -> {
+                    ProductResponse response = new ProductResponse();
+                    response.setId(product.getId());
+                    response.setName(product.getName());
+                    response.setActive(product.isActive());
+                    return response;
+                })
+                .toList();
+        return ResponseEntity.ok(products);
+    }
+
 }

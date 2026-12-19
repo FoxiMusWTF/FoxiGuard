@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import wtf.foximus.foxiguard.model.Product;
 import wtf.foximus.foxiguard.repository.ProductRepository;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -25,6 +26,10 @@ public class ProductService {
         product.setActive(true);
 
         return productRepository.save(product);
+    }
+
+    public List<Product> getAllProducts(){
+        return productRepository.findAll();
     }
 
 }
