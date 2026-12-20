@@ -3,6 +3,7 @@ package wtf.foximus.foxiguard.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import wtf.foximus.foxiguard.dto.GenerateKeysRequest;
+import wtf.foximus.foxiguard.dto.KeysResponse;
 import wtf.foximus.foxiguard.model.LicenseKey;
 import wtf.foximus.foxiguard.model.Product;
 import wtf.foximus.foxiguard.repository.LicenseKeyRepository;
@@ -40,7 +41,12 @@ public class LicenseKeysService {
         List<LicenseKey> saveDB = new ArrayList<>();
         List<String> generateKeys = new ArrayList<>();
 
-        String sponsor = request.getSponsor().toUpperCase();
+        String sponsor = request.getSponsor();
+        if (sponsor !=null && !sponsor.isBlank()){
+            sponsor = sponsor.toUpperCase();
+        }else{
+            throw new IllegalArgumentException("Sponsor не должен быть null");
+        }
         Product product = productRepository.findById(request.getProductId())
                 .orElseThrow(() -> new IllegalArgumentException("Продукт не найден"));
 
@@ -58,6 +64,26 @@ public class LicenseKeysService {
 
         licenseKeyRepository.saveAll(saveDB);
         return generateKeys;
+    }
+
+    public List<KeysResponse> getAllKeys(){
+
+        List<KeysResponse> responses = licenseKeyRepository.findAll().stream()
+                .map(keys -> {
+                    KeysResponse response = new KeysResponse();
+                    response.setId(keys.getId());
+                    response.setKeyValue(keys.getKeyValue());
+                    response.setProductName(keys.getProduct().getName());
+                    response.setDurationDays(keys.getDurationDays());
+                    response.setUsed(keys.isUsed());
+                    response.setCreatedAt(keys.getCreatedAt());
+                    if (keys.getActivatedBy() != null){
+                        response.setActivatedByUsername(keys.getActivatedBy().getUsername());
+                    }
+                    return response;
+                })
+                .toList();
+        return responses;
     }
 
     private static String randomString(int length) {
